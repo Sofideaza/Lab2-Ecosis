@@ -1,0 +1,22 @@
+{
+  "name": "lab-2-eco",
+  "version": "1.0.0",
+  "description": "",
+  "main": "form.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sofideaza/Lab2-Ecosis.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Sofideaza/Lab2-Ecosis/issues"
+  },
+  "homepage": "https://github.com/Sofideaza/Lab2-Ecosis#readme",
+  "devDependencies": {
+    "json-server": "^1.0.0-beta.3"
+  }
+}

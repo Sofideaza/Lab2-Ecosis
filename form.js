@@ -1,5 +1,6 @@
 document.addEventListener('DOMContentLoaded', function() {
     const postForm = document.getElementById('post-form');
+    const API_URL = 'http://localhost:3000/posts';
 
     postForm.addEventListener('submit', function(e) {
         e.preventDefault();
@@ -13,27 +14,31 @@ document.addEventListener('DOMContentLoaded', function() {
             return;
         }
         
-        const posts = JSON.parse(localStorage.getItem('posts')) || [];
-        
-
-        const newPost = {
-            id: Date.now(), 
-            imageUrl: imageUrl,
-            title: title,
-            description: description,
-            createdAt: new Date().toISOString()
-        };
-        
-
-        posts.push(newPost);
-        
-
-        localStorage.setItem('posts', JSON.stringify(posts));
-        
-        alert('Post creado exitosamente! Serás redirigido a la lista de posts.');
-        
-        setTimeout(() => {
-            window.location.href = 'posts.html';
-        }, 1000);
+        fetch(API_URL, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ 
+                imageUrl, 
+                title, 
+                description,
+                createdAt: new Date().toISOString()
+            })
+        })
+        .then(response => {
+            if (!response.ok) throw new Error('Error en la respuesta del servidor');
+            return response.json();
+        })
+        .then(() => {
+            alert('Post creado exitosamente! Serás redirigido a la lista de posts.');
+            setTimeout(() => {
+                window.location.href = 'posts.html';
+            }, 1000);
+        })
+        .catch(error => {
+            console.error('Error al crear post:', error);
+            alert('No se pudo crear el post. Verifica que el servidor esté corriendo.');
+        });
     });
 });

@@ -1,0 +1,25 @@
+{
+  "posts": [
+    {
+      "id": 1,
+      "imageUrl": "https://i.pinimg.com/1200x/8a/01/8e/8a018e817822ddee6c03301f2e9dd058.jpg",
+      "title": "pugcito",
+      "description": ":)",
+      "createdAt": "2023-11-01T12:00:00Z"
+    },
+    {
+      "id": 2,
+      "imageUrl": "https://i.pinimg.com/736x/09/77/c6/0977c6d84a98181c27e510a29c3b33e7.jpg",
+      "title": ":o",
+      "description": "jajajajaja",
+      "createdAt": "2023-11-02T12:00:00Z"
+    },
+    {
+      "id": "65ed",
+      "imageUrl": "https://i.pinimg.com/736x/27/13/38/271338762b0bb1585fc587d70fa89a2b.jpg",
+      "title": "nojao",
+      "description": ">:c",
+      "createdAt": "2025-08-15T12:56:11.187Z"
+    }
+  ]
+}
